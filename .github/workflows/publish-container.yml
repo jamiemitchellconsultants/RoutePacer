@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
+  # By hand too, to publish the images again without a change to the code. A published image is a label
+  # that points to parts without one, so deleting the package's "untagged versions" on GitHub breaks
+  # it: the label stays and nothing can be downloaded.
+  workflow_dispatch:
 permissions:
   contents: read
   packages: write
